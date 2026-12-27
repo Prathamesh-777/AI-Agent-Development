@@ -54,7 +54,7 @@ Install [Python](https://www.python.org/downloads/), [Git](https://git-scm.com/d
 Replace `YOUR_REPOSITORY_URL` with the GitHub repository's HTTPS URL.
 
 ```powershell
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Prathamesh-777/AI-Agent-Development.git
 ```
 
 ```powershell
