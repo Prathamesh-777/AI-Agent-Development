@@ -1,4 +1,4 @@
-# My First AI Assistant
+# 1. My First AI Assistant
 
 This is my first step into AI Agent Development. I started by connecting Python to a Large Language Model (LLM) using Ollama and the OpenAI Python SDK.
 
