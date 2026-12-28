@@ -1,95 +1,100 @@
-# 1. My First AI Assistant
+# 2. Context-Aware AI Assistant
 
-This is my first step into AI Agent Development. I started by connecting Python to a Large Language Model (LLM) using Ollama and the OpenAI Python SDK.
+I upgraded my previous command-line AI assistant by implementing temporary conversation memory. This allows the assistant to use earlier messages and understand follow-up questions within the same session.
 
-During this project, I developed a basic AI program and upgraded it into an interactive command-line AI assistant.
+## Previous Project – Basic AI Assistant
 
-## What I Built
+My first assistant could generate responses to user prompts, but each request contained only the latest question. It could not remember earlier interactions or maintain conversation context.
 
-### 1. First Program – `hello_ai.py`
+## What I Improved
 
-I created a simple Python program that sends a predefined question to an AI model and displays its response.
+- Initialized a `messages` list before the interaction loop.
+- Stored each user prompt and AI response with its respective role.
+- Passed the complete message history to the model with every request.
+- Enabled context-aware responses during continuous interaction.
 
-**What I learned**
+## How Conversation Memory Works
 
-- Connecting Python to a local LLM using Ollama.
-- Sending prompts and receiving AI-generated responses through the OpenAI Python SDK.
-- Loading model configuration using environment variables.
+The `messages` list stores each message as a dictionary containing its `role` and `content`.
 
-**Limitations**
+```python
+messages = [
+    {"role": "user", "content": "My name is Prathamesh."},
+    {"role": "assistant", "content": "Hello, Prathamesh!"}
+]
+```
 
-- The program accepts only a predefined question.
-- Asking a different question requires modifying the code.
-- It processes one request per execution.
+When I ask another question, it is appended to the list. The complete list is sent to the model, and the generated response is added with the `assistant` role. This gives the model access to the earlier conversation.
 
-### 2. Upgraded Version – `assistant.py`
+**Temporary memory:** The list is stored in RAM while the program is running. When the program exits, the conversation history is lost.
 
-To overcome these limitations, I upgraded my first program into an interactive AI assistant that allows users to ask questions directly through the terminal.
+### Example Interaction
 
-**What I improved**
+```text
+You: My name is Prathamesh.
+AI: Hello, Prathamesh!
 
-- Added dynamic user input using `input()`.
-- Enabled multiple questions in a single execution.
-- Used a `while` loop for continuous interaction.
-- Added an exit condition using `quit`.
+You: What is my name?
+AI: Your name is Prathamesh.
+```
 
-**Current limitation**
+*Illustrative output. Actual responses may vary.*
 
-The assistant sends each question independently without including previous messages. As a result, it cannot remember earlier interactions or maintain conversation context.
+### Optional – Display Conversation History
+
+Add the following code after the main `while` loop in `assistant.py` to display the stored messages when the session ends.
+
+```python
+for message in messages:
+    print(f"{message['role'].title()}: {message['content']}")
+```
+
+This is optional and does not affect conversation memory. The current code also stores `quit` before checking the exit condition, so it appears in the displayed history.
+
+## What I Learned
+
+- Managing conversation history using Python lists and dictionaries.
+- Understanding message roles and multi-turn LLM requests.
+- Maintaining context and understanding session-based memory.
+
+## Current Limitations
+
+- Conversation history is lost when the program exits.
+- The growing message list increases token usage and may reach the model's context limit.
+- Empty responses may occur. Automatic validation and retries are not implemented.
+- No system prompt defines the assistant's role or behaviour.
 
 ## Technologies Used
 
-- Python
-- Ollama
-- Qwen 3.5 4B
-- OpenAI Python SDK
-- python-dotenv
+Python, Ollama, Qwen 3.5 4B, OpenAI Python SDK and python-dotenv.
 
-## Project Setup
+## Quick Start
 
-Install [Python](https://www.python.org/downloads/), [Git](https://git-scm.com/downloads), and [Ollama](https://ollama.com/download) before proceeding.
+Install [Python](https://www.python.org/downloads/) and [Ollama](https://ollama.com/download). Open PowerShell in the project folder.
 
-### 1. Clone the Repository
-
-Replace `YOUR_REPOSITORY_URL` with the GitHub repository's HTTPS URL.
-
-```powershell
-git clone https://github.com/Prathamesh-777/AI-Agent-Development.git
-```
-
-```powershell
-cd AI-Agent-Development
-```
-
-### 2. Create a Virtual Environment
+**1. Create and activate a virtual environment**
 
 ```powershell
 python -m venv .venv
 ```
 
-### 3. Activate the Virtual Environment (Windows PowerShell)
-
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Required Packages
+**2. Install dependencies**
 
 ```powershell
 python -m pip install openai python-dotenv
 ```
 
-### 5. Download the Ollama Model
+**3. Download the model**
 
 ```powershell
 ollama pull qwen3.5:4b
 ```
 
-Make sure Ollama is running before executing the programs.
-
-### 6. Configure the Environment
-
-Create a `.env` file in the project folder with the following local configuration.
+**4. Create a local `.env` file**
 
 ```dotenv
 BASE_URL=http://localhost:11434/v1
@@ -97,34 +102,24 @@ API_KEY=ollama
 MODEL=qwen3.5:4b
 ```
 
-Keep the actual `.env` file and virtual environment out of version control.
+Keep `.env`, `.venv/` and `__pycache__/` excluded from Git.
 
-### 7. Run the Programs
+**5. Run the assistant**
 
-**First Program**
-
-```powershell
-python hello_ai.py
-```
-
-**Upgraded AI Assistant**
+Make sure Ollama is running.
 
 ```powershell
 python assistant.py
 ```
 
-Type `quit` to exit the interactive assistant.
+Type `quit` to exit.
 
-## What's Next?
+## What's Next? – Prompt Engineering
 
-My next goal is to implement conversation history so the assistant can understand follow-up questions and maintain context within a session.
-
-I also plan to explore memory, tool integration, and more advanced AI agent concepts.
+Now that my assistant can maintain conversation context, my next goal is to guide how it responds. I will introduce system prompts through prompt engineering to define its role, tone and response format while preserving conversation memory.
 
 ---
 
 **Prathamesh Thakare**
 
 Computer Engineering Student
-
-*Day 1 – Learning by building.*
