@@ -43,5 +43,6 @@ while True:
             "content":ai_reply
         }
     )
-
+# ADD THIS TO SEE THE CONVERSATION HISTORY IT IS OPTIONAL 
+# (for message in messages: print(f"{message['role'].title()}: {message['content']}"))
 
