@@ -42,7 +42,7 @@ AI: Your name is Prathamesh.
 
 ### Optional – Display Conversation History
 
-Add the following code after the main `while` loop in `assistant.py` to display the stored messages when the session ends.
+Add the following code after the main `while` loop in `Context_aware_ai.py` to display the stored messages when the session ends.
 
 ```python
 for message in messages:
@@ -109,7 +109,7 @@ Keep `.env`, `.venv/` and `__pycache__/` excluded from Git.
 Make sure Ollama is running.
 
 ```powershell
-python assistant.py
+python Context_aware_ai.py
 ```
 
 Type `quit` to exit.
